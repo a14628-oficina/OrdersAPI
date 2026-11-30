@@ -20,3 +20,25 @@ http://127.0.0.1:8000/orders/
 # Intalação do módulo de migração das classes para a base de dados
 - pip install alembic
 - alembic init alembic (Criar uma pasta denominada alembic)
+
+# Configurar o envy.py da pasta alembic
+import sys
+import os 
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
+
+
+# Linha 26 alterar para 
+from models import Base
+target_metadata = Base.metadata
+
+# Criar uma ficheiro de migração
+alembic revision --autogenerate -m "Criacao das Tableas base"
+
+
+# Executar o ficheiro de migração
+alembic upgrade head
+
+
+# O que é uma dependencia no SQL Alchemy?
+# É uma função que devolve um valor que vai ser utilizado como parâmetro em outras funções
